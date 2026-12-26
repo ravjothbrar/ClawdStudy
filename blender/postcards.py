@@ -115,7 +115,11 @@ def setup_render(samples, w, h):
     sc.collection.objects.link(sun)
 
 
-def aim_camera(target, dist):
+# a few postcards look from another side so an earlier landmark doesn't block the view
+CAM_DIR = {48: (-0.75, -0.8, 0.75)}
+
+
+def aim_camera(target, dist, d=(0.55, -0.95, 0.68)):
     sc = bpy.context.scene
     cam_data = bpy.data.cameras.new("cam")
     cam_data.lens = 42
@@ -126,7 +130,7 @@ def aim_camera(target, dist):
     cam = bpy.data.objects.new("cam", cam_data)
     sc.collection.objects.link(cam)
     t = Vector(target)
-    d = Vector((0.55, -0.95, 0.68)).normalized()
+    d = Vector(d).normalized()
     cam.location = t + d * dist
     cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
     cam_data.dof.focus_distance = (t - cam.location).length
@@ -154,7 +158,7 @@ def render_hero(out, samples, w, h):
     """The whole finished archipelago, wide."""
     roots = prep_scene(len(REGIONS) - 1, samples, w, h)
     place_clawd(roots[0][1])
-    aim_camera((-2.0, 2.0, 2.5), 78.0)
+    aim_camera((5.5, -4.5, -0.5), 122.0)
     cam = bpy.context.scene.camera
     cam.data.lens = 50
     cam.data.dof.aperture_fstop = 2.8
@@ -198,7 +202,7 @@ def main():
         zs = [v[2] for p in b.parts.values() for v in p.verts]
         size_r = min(max(max(xs) - min(xs), max(ys) - min(ys), (max(zs) - min(zs)) * 0.8), 26)
         target = ((sx * 2 + (min(xs) + max(xs)) / 2) / 3, (sy * 2 + (min(ys) + max(ys)) / 2) / 3, sz + 0.8)
-        aim_camera(target, max(12.0, size_r * 2.1))
+        aim_camera(target, max(12.0, size_r * 2.1), CAM_DIR.get(i, (0.55, -0.95, 0.68)))
         bpy.context.scene.render.filepath = str(out / f"region_{i:02d}.jpg")
         bpy.ops.render.render(write_still=True)
         print(f"postcard {i:02d} -> {bpy.context.scene.render.filepath}", flush=True)

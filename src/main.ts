@@ -6,7 +6,7 @@ import { chimeBuild, chimeBreak, primeAudio, blip } from './sound';
 import type { World, RegionMeta } from './world/world';
 
 const DEBUG = new URLSearchParams(location.search).has('debug');
-const TOTAL = 30;
+const TOTAL = 50;
 
 // --------------------------------------------------------------- markup
 const CLAWD_SVG = `<svg viewBox="0 0 16 11" class="px" aria-hidden="true"><path fill="currentColor" d="M2 0h12v4h2v2h-2v3H2V6H0V4h2z"/><path fill="#141413" d="M4 2h1v2H4zM11 2h1v2h-1z"/><path fill="currentColor" d="M3 9h1v2H3zM5 9h1v2H5zM10 9h1v2h-1zM12 9h1v2h-1z"/></svg>`;

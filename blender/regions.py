@@ -1,4 +1,4 @@
-"""Clawd's Archipelago: 31 regions (0 = start, 1..30 = one per completed pomodoro).
+"""Clawd's Archipelago: 51 regions (0 = start, 1..50 = one per completed pomodoro).
 
 Each region function draws into a Builder and returns metadata used by the app:
   title, blurb, chapter
@@ -1057,3 +1057,880 @@ def r30(b):
                part="glow")
     return M(door=(-2.4, -21.0, 12), spot=(-1.0, -20.0, 12), look=(-1.0, -14, 12), action="celebrate",
              acc="partyhat", parent=27, via=[(-5.2, -21.0, 12)])
+
+
+# =============================================================== 7. ORCHARD VALE
+def apple_tree(b, x, y, z=0.0, h=2.1):
+    b.box(x - 0.12, y - 0.12, z, x + 0.12, y + 0.12, z + h * 0.5, "wood")
+    r = h * 0.29
+    zc = z + h * 0.45
+    b.box(x - r, y - r, zc, x + r, y + r, zc + r * 1.4, "leaf3")
+    b.box(x - r * 0.6, y - r * 0.6, zc + r * 1.4, x + r * 0.6, y + r * 0.6, zc + r * 1.9, "leaf3")
+    for (dx, dy, dz) in ((-1, -1, 0.4), (0.4, -1, 0.9), (1, 0.2, 0.5), (-1, 0.5, 1.0), (0.2, 1, 0.3),
+                         (-0.3, -1, 1.15)):
+        ax, ay = x + dx * (r + 0.02), y + dy * (r + 0.02)
+        b.box(ax - 0.09, ay - 0.09, zc + dz, ax + 0.09, ay + 0.09, zc + dz + 0.17, "red", jitter=0.06)
+
+
+def crate(b, x, y, z=0.0, fill="red", s=0.5):
+    b.box(x - s / 2, y - s / 2, z, x + s / 2, y + s / 2, z + s * 0.6, "wood")
+    b.box(x - s / 2 + 0.05, y - s / 2 + 0.05, z + s * 0.6, x + s / 2 - 0.05, y + s / 2 - 0.05,
+          z + s * 0.7, fill, jitter=0.08)
+
+
+@region("Orchard Vale", "Apple Orchard", "Rows of apple trees south of the village. Pick one for later.")
+def r31(b):
+    b.plot(3, -9, 9, -3, depth=3.6)
+    stones(b, [(5.0, -3.6 - i * 0.62) for i in range(9)], s=0.42)
+    for x in (6.4, 7.8):
+        for y in (-4.8, -6.4, -8.0):
+            apple_tree(b, x, y, h=2.0 + ((x * 7 + y * 3) % 1) * 0.5)
+    apple_tree(b, 3.7, -7.6, h=2.3)
+    apple_tree(b, 3.7, -4.9, h=1.9)
+    # ladder leaning on a tree
+    for sx in (7.05, 7.4):
+        b.box(sx, -5.9, 0, sx + 0.06, -5.84, 1.9, "wood2")
+    for k in range(5):
+        b.box(7.05, -5.9, 0.3 + k * 0.35, 7.46, -5.84, 0.35 + k * 0.35, "wood2")
+    # crates of apples + wheelbarrow
+    crate(b, 6.0, -8.5)
+    crate(b, 6.55, -8.5, fill="leaf3")
+    crate(b, 6.25, -8.5, z=0.3)
+    b.box(3.2, -3.8, 0.25, 3.9, -3.3, 0.5, "steel")
+    b.box(3.25, -3.75, 0.5, 3.85, -3.35, 0.56, "red", jitter=0.08)
+    b.box(3.9, -3.6, 0.3, 4.15, -3.5, 0.36, "wood2")
+    b.box(3.1, -3.65, 0, 3.25, -3.45, 0.25, "dark")
+    # fallen apples
+    for (x, y) in ((6.9, -4.9), (8.2, -6.7), (7.3, -7.2), (5.9, -5.2)):
+        b.box(x - 0.08, y - 0.08, 0, x + 0.08, y + 0.08, 0.15, "red")
+    return M(door=(5.0, -3.6, 0), spot=(5.0, -6.6, 0), look=(5.0, -12, 0), action="look",
+             parent=1)
+
+
+@region("Orchard Vale", "Red Barn", "A big red barn, a silo and a rooster who never stops turning.")
+def r32(b):
+    b.plot(9, -9, 13, -3, depth=3.4)
+    x0, x1, y0, y1 = 10.6, 12.8, -7.6, -4.8
+    b.box(x0, y0, 0, x1, y1, 1.6, "red")
+    # gambrel roof, ridge along y
+    z = 1.6
+    for k, (inset, h) in enumerate(((0.0, 0.35), (0.25, 0.35), (0.6, 0.3), (0.85, 0.25))):
+        b.box(x0 - 0.12 + inset, y0 - 0.12, z, x1 + 0.12 - inset, y1 + 0.12, z + h,
+              "charcoal" if k % 2 == 0 else "dark")
+        z += h
+    # big doors on the west face with white X trim
+    b.box(x0 - 0.05, -6.8, 0, x0 + 0.01, -5.6, 1.3, "roof2")
+    b.box(x0 - 0.08, -6.85, 1.25, x0 - 0.02, -5.55, 1.35, "white")
+    b.box(x0 - 0.08, -6.85, 0, x0 - 0.02, -6.75, 1.35, "white")
+    b.box(x0 - 0.08, -5.65, 0, x0 - 0.02, -5.55, 1.35, "white")
+    b.box(x0 - 0.08, -6.25, 0, x0 - 0.02, -6.15, 1.3, "white")
+    b.box(11.4, y0 - 0.04, 0.9, 12.0, y0, 1.35, "glow", part="glow")
+    # silo
+    b.disc(12.2, -3.9, 0, 3.4, 0.6, "cream2", step=0.3)
+    b.dome(12.2, -3.9, 3.4, 0.62, "steel", layers=3, step=0.3)
+    # rooster weathervane
+    b.box(11.68, -6.25, 2.85, 11.72, -6.15, 3.5, "dark")
+    b.part("vane", pivot=(11.7, -6.2, 3.5), anim="spin", axis="y", speed=0.7)
+    b.box(11.45, -6.22, 3.45, 11.95, -6.18, 3.5, "dark", part="vane")
+    b.box(11.55, -6.24, 3.5, 11.85, -6.16, 3.75, "red", part="vane")
+    b.box(11.8, -6.23, 3.7, 11.9, -6.17, 3.85, "red", part="vane")
+    # hay bales + fence
+    for (hx, hy, hz) in ((11.0, -8.5, 0), (11.75, -8.5, 0), (11.38, -8.5, 0.42)):
+        b.box(hx - 0.35, hy - 0.25, hz, hx + 0.35, hy + 0.25, hz + 0.42, "mustard", jitter=0.05)
+    fence(b, 12.6, -8.8, 12.6, -7.9)
+    b.box(10.2, -4.4, 0, 10.5, -4.1, 0.25, "steel")  # bucket
+    for (x, y) in ((9.4, -8.6), (12.7, -3.3)):
+        b.bush(x, y, s=0.45)
+    return M(door=(9.6, -3.6, 0), spot=(9.9, -7.6, 0), look=(9.9, -12, 0), action="hammer",
+             acc="hammer", parent=31, via=[(9.0, -3.6, 0)])
+
+
+@region("Orchard Vale", "Pumpkin Patch", "Vines, wheelbarrows and one pumpkin that got far too big.")
+def r33(b):
+    b.plot(3, -15, 9, -9, c="grass2", edge="grass", depth=3.4)
+    stones(b, [(5.0, -9.6 - i * 0.62) for i in range(9)], s=0.42)
+    rng = b.rng
+    for row in range(4):
+        y = -10.6 - row * 1.1
+        b.box(5.8, y - 0.12, 0, 8.8, y + 0.12, 0.08, "leaf2", jitter=0.03)
+        b.box(3.2, y - 0.12, 0, 4.3, y + 0.12, 0.08, "leaf2", jitter=0.03)
+        for x in (6.1, 6.9, 7.8, 8.5, 3.6):
+            if rng.random() < 0.8:
+                s = rng.uniform(0.28, 0.42)
+                b.box(x - s / 2, y - s / 2, 0.04, x + s / 2, y + s / 2, 0.04 + s * 0.8, "clay", jitter=0.06)
+                b.box(x - 0.03, y - 0.03, 0.04 + s * 0.8, x + 0.03, y + 0.03, 0.12 + s * 0.8, "wood2")
+                b.box(x + 0.02, y - 0.12, 0.05, x + 0.22, y + 0.02, 0.1, "leaf3")
+    # the giant pumpkin
+    gx, gy = 7.2, -14.0
+    b.box(gx - 0.8, gy - 0.6, 0, gx + 0.8, gy + 0.6, 1.1, "clay")
+    b.box(gx - 0.65, gy - 0.7, 0.1, gx + 0.65, gy + 0.7, 1.0, "clay")
+    for dx in (-0.4, 0.0, 0.4):
+        b.box(gx + dx - 0.04, gy - 0.72, 0.1, gx + dx + 0.04, gy - 0.7, 1.0, "roof2")
+    b.box(gx - 0.1, gy - 0.1, 1.1, gx + 0.1, gy + 0.1, 1.4, "wood2")
+    b.box(gx + 0.1, gy - 0.05, 1.3, gx + 0.5, gy + 0.05, 1.38, "leaf3")
+    # ribbon
+    b.box(gx - 0.3, gy - 0.75, 0.75, gx - 0.1, gy - 0.73, 1.0, "blue")
+    # jack-o'-lanterns that glow at night
+    for (x, y) in ((3.6, -14.2), (4.2, -14.4)):
+        b.box(x - 0.22, y - 0.2, 0, x + 0.22, y + 0.2, 0.36, "clay")
+        b.box(x - 0.12, y - 0.21, 0.18, x + 0.12, y - 0.19, 0.24, "glow", part="glow")
+    # wheelbarrow
+    b.box(5.9, -13.9, 0.25, 6.6, -13.4, 0.5, "teal")
+    b.box(6.0, -13.8, 0.5, 6.5, -13.5, 0.75, "clay")
+    b.box(5.8, -13.7, 0, 5.95, -13.6, 0.25, "dark")
+    b.lamp(8.6, -14.6)
+    return M(door=(5.0, -9.6, 0), spot=(5.0, -12.4, 0), look=(5.0, -18, 0), action="wave",
+             parent=31)
+
+
+@region("Orchard Vale", "Beehive Meadow", "Wildflowers, busy bees and a little honey stand.")
+def r34(b):
+    b.plot(9, -15, 13, -9, c="grass3", edge="grass2", depth=3.2)
+    # hives
+    for (hx, hy) in ((11.0, -10.6), (12.2, -10.6), (12.2, -12.1)):
+        b.box(hx - 0.35, hy - 0.3, 0, hx + 0.35, hy + 0.3, 0.2, "wood2")
+        for k, c in enumerate(("white", "yellow", "white")):
+            b.box(hx - 0.3, hy - 0.26, 0.2 + k * 0.28, hx + 0.3, hy + 0.26, 0.46 + k * 0.28, c)
+        b.box(hx - 0.36, hy - 0.32, 1.04, hx + 0.36, hy + 0.32, 1.12, "roof2")
+        b.box(hx - 0.1, hy - 0.27, 0.25, hx + 0.1, hy - 0.25, 0.3, "dark")
+    # bees orbit the hives
+    b.part("bees", pivot=(11.6, -11.1, 1.0), anim="spin", axis="y", speed=1.8)
+    for k in range(6):
+        a = k / 6 * math.tau
+        x, y, z = 11.6 + 1.0 * math.cos(a), -11.1 + 1.0 * math.sin(a), 1.0 + 0.25 * math.sin(a * 2)
+        b.box(x - 0.06, y - 0.05, z, x + 0.06, y + 0.05, z + 0.08, "yellow", part="bees")
+        b.box(x - 0.015, y - 0.05, z, x + 0.015, y + 0.05, z + 0.08, "dark", part="bees")
+    # honey stand
+    b.box(10.4, -14.6, 0, 12.6, -13.9, 0.7, "wood")
+    b.box(10.3, -14.7, 0.7, 12.7, -13.8, 0.78, "wood2")
+    for k in range(5):
+        x = 10.6 + k * 0.42
+        b.box(x - 0.1, -14.4, 0.78, x + 0.1, -14.2, 1.0, "mustard")
+        b.box(x - 0.11, -14.41, 1.0, x + 0.11, -14.19, 1.05, "cream2")
+    for x in (10.35, 12.55):
+        b.box(x, -14.0, 0.78, x + 0.08, -13.92, 1.8, "wood2")
+    for k in range(7):
+        b.box(10.2 + k * 0.36, -14.8, 1.8, 10.56 + k * 0.36, -13.7, 1.9, "yellow" if k % 2 == 0 else "cream")
+    # wildflowers everywhere
+    rng = b.rng
+    for _ in range(26):
+        x, y = rng.uniform(10.5, 12.8), rng.uniform(-13.6, -9.4)
+        if all(abs(x - hx) > 0.5 or abs(y - hy) > 0.45 for hx, hy in ((11.0, -10.6), (12.2, -10.6), (12.2, -12.1))):
+            b.flower(x, y)
+    b.tree(12.6, -9.4, kind="round")
+    return M(door=(9.6, -9.6, 0), spot=(9.8, -12.6, 0), look=(9.8, -18, 0), action="sip", acc="mug",
+             parent=33, via=[(9.0, -9.6, 0)])
+
+
+@region("Orchard Vale", "Sunflower Field", "Sunflowers taller than Clawd, and a very polite scarecrow.")
+def r35(b):
+    b.plot(-3, -15, 3, -9, c="grass", edge="grass2", depth=3.6)
+    stones(b, [(2.4 - i * 0.5, -9.6 - i * 0.35) for i in range(4)], s=0.4)
+    rng = b.rng
+    for row in range(5):
+        for col in range(7):
+            x = -2.5 + col * 0.62 + (row % 2) * 0.3
+            y = -10.4 - row * 0.9
+            if x > 0.6 and y > -12.2:
+                continue  # clearing for Clawd
+            if -1.0 < x < -0.2 and -13.4 < y < -11.8:
+                continue  # scarecrow
+            h = rng.uniform(1.3, 1.9)
+            b.box(x - 0.04, y - 0.04, 0, x + 0.04, y + 0.04, h, "leaf2")
+            b.box(x + 0.04, y - 0.03, h * 0.5, x + 0.24, y + 0.03, h * 0.5 + 0.08, "leaf3")
+            b.box(x - 0.2, y - 0.1, h, x + 0.2, y - 0.04, h + 0.4, "yellow", jitter=0.06)
+            b.box(x - 0.09, y - 0.12, h + 0.11, x + 0.09, y - 0.1, h + 0.29, "wood2")
+    # scarecrow
+    sx, sy = -0.6, -12.6
+    b.box(sx - 0.05, sy - 0.05, 0, sx + 0.05, sy + 0.05, 1.5, "wood2")
+    b.box(sx - 0.7, sy - 0.05, 1.05, sx + 0.7, sy + 0.05, 1.15, "wood2")
+    b.box(sx - 0.3, sy - 0.15, 0.6, sx + 0.3, sy + 0.15, 1.25, "blue")
+    b.box(sx - 0.18, sy - 0.18, 1.25, sx + 0.18, sy + 0.18, 1.6, "cream2")
+    b.box(sx - 0.12, sy - 0.19, 1.4, sx - 0.06, sy - 0.18, 1.48, "dark")
+    b.box(sx + 0.06, sy - 0.19, 1.4, sx + 0.12, sy - 0.18, 1.48, "dark")
+    b.box(sx - 0.32, sy - 0.32, 1.6, sx + 0.32, sy + 0.32, 1.66, "clay")
+    b.box(sx - 0.18, sy - 0.18, 1.66, sx + 0.18, sy + 0.18, 1.85, "clay")
+    # crow on the arm
+    b.part("crow", pivot=(sx + 0.55, sy, 1.15), anim="bob", amp=0.05, speed=2.4)
+    b.box(sx + 0.45, sy - 0.08, 1.15, sx + 0.7, sy + 0.08, 1.32, "charcoal", part="crow")
+    b.box(sx + 0.62, sy - 0.06, 1.28, sx + 0.76, sy + 0.06, 1.4, "charcoal", part="crow")
+    b.box(sx + 0.76, sy - 0.02, 1.32, sx + 0.84, sy + 0.02, 1.36, "yellow", part="crow")
+    fence(b, -2.8, -14.8, 2.8, -14.8)
+    return M(door=(2.4, -9.6, 0), spot=(1.7, -11.0, 0), look=(1.7, -18, 0), action="wave",
+             parent=33, via=[(3.0, -9.6, 0)])
+
+
+@region("Orchard Vale", "Waterwheel Mill", "A creaky old mill grinding flour by the stream.")
+def r36(b):
+    b.plot(3, -21, 9, -15, depth=3.8)
+    stones(b, [(5.0, -15.6 - i * 0.55) for i in range(3)], s=0.42)
+    # stream along the south, spilling off the west edge
+    b.box(3.0, -19.8, -0.22, 9.0, -18.6, 0.03, "water", jitter=0.0, top="water2")
+    for k in range(5):
+        b.box(2.65 - k * 0.08, -19.8 - k * 0.04, -0.6 - k * 0.5, 3.0, -18.6 + k * 0.04, -0.1 - k * 0.5,
+              "water2" if k % 2 else "water", jitter=0.0)
+    b.part("splash", pivot=(2.4, -19.2, -2.6), anim="bob", amp=0.06, speed=4.0)
+    for (dx, dy) in ((0, 0), (-0.3, 0.3), (-0.2, -0.3)):
+        b.box(2.2 + dx, -19.4 + dy, -2.7, 2.5 + dx, -19.1 + dy, -2.5, "white", part="splash")
+    # mill house
+    x0, x1, y0, y1 = 5.9, 8.6, -18.4, -16.2
+    b.box(x0, y0, 0, x1, y1, 0.6, "rock2")
+    b.box(x0 + 0.05, y0 + 0.05, 0.6, x1 - 0.05, y1 - 0.05, 2.2, "cream")
+    for k in range(4):
+        iy = k * 0.32
+        b.box(x0 - 0.15, y0 - 0.15 + iy, 2.2 + k * 0.3, x1 + 0.15, y1 + 0.15 - iy, 2.5 + k * 0.3,
+              "wood" if k % 2 == 0 else "wood2")
+    b.box(6.3, y0 - 0.05, 0.6, 6.8, y0 + 0.01, 1.5, "wood2")
+    b.windows(7.0, 8.4, y0 + 0.05, 1.2, 1.9, 2)
+    b.box(8.0, -16.9, 2.6, 8.3, -16.6, 3.4, "rock2")  # chimney
+    # waterwheel on the south face, dipping into the stream
+    wx, wy, wz = 7.6, -18.75, 1.05
+    b.box(wx - 0.08, wy - 0.05, wz - 0.08, wx + 0.08, y0, wz + 0.08, "dark")
+    b.part("wheel", pivot=(wx, wy, wz), anim="spin", axis="z", speed=0.8)
+    for k in range(12):
+        a = k / 12 * math.tau
+        px, pz = wx + 1.05 * math.cos(a), wz + 1.05 * math.sin(a)
+        b.box(px - 0.18, wy - 0.18, pz - 0.18, px + 0.18, wy + 0.18, pz + 0.18, "wood", part="wheel")
+        for t in (0.35, 0.7):
+            qx, qz = wx + 1.05 * t * math.cos(a), wz + 1.05 * t * math.sin(a)
+            b.box(qx - 0.05, wy - 0.04, qz - 0.05, qx + 0.05, wy + 0.04, qz + 0.05, "wood2", part="wheel")
+    b.box(wx - 0.15, wy - 0.12, wz - 0.15, wx + 0.15, wy + 0.12, wz + 0.15, "dark", part="wheel")
+    # flour sacks, cart
+    for (x, y, z) in ((3.5, -16.2, 0), (3.95, -16.25, 0), (3.7, -16.2, 0.4)):
+        b.box(x - 0.2, y - 0.15, z, x + 0.2, y + 0.15, z + 0.42, "cream2", jitter=0.05)
+    b.box(3.2, -17.8, 0.3, 4.0, -17.0, 0.55, "wood")
+    for (x, y) in ((3.25, -17.85), (3.85, -17.85)):
+        b.box(x, y - 0.06, 0.05, x + 0.15, y, 0.4, "dark")
+    # fish leaping out of the stream
+    b.part("fish", pivot=(5.2, -19.2, 0.3), anim="bob", amp=0.3, speed=1.1)
+    b.box(5.0, -19.25, 0.3, 5.4, -19.15, 0.5, "clay", part="fish")
+    b.box(5.4, -19.24, 0.32, 5.52, -19.16, 0.48, "clay", part="fish")
+    b.tree(3.6, -20.4, kind="pine")
+    b.bush(8.7, -20.6)
+    return M(door=(5.0, -15.6, 0), spot=(5.0, -17.5, 0), look=(5.0, -24, 0), action="look",
+             parent=33)
+
+
+@region("Orchard Vale", "Stargazing Campsite", "A tent, a crackling fire and fireflies after dark. Rest up.")
+def r37(b):
+    b.plot(9, -21, 13, -15, c="grass2", edge="grass", depth=3.6)
+    # tent (stepped A-frame, ridge along x)
+    tx0, tx1, ty = 11.2, 12.9, -16.9
+    for k in range(5):
+        w = 1.0 - k * 0.2
+        b.box(tx0, ty - w, k * 0.28, tx1, ty + w, (k + 1) * 0.28, "teal" if k % 2 == 0 else "blue")
+    b.box(tx0 - 0.02, ty - 0.35, 0, tx0 + 0.01, ty + 0.35, 0.75, "glow", part="glow")
+    b.box(tx0 - 0.15, ty - 0.05, 0, tx0 - 0.05, ty + 0.05, 1.5, "wood2")
+    # campfire
+    fx, fy = 10.6, -19.0
+    for k in range(8):
+        a = k / 8 * math.tau
+        b.box(fx + 0.5 * math.cos(a) - 0.13, fy + 0.5 * math.sin(a) - 0.13, 0,
+              fx + 0.5 * math.cos(a) + 0.13, fy + 0.5 * math.sin(a) + 0.13, 0.2, "rock")
+    b.box(fx - 0.3, fy - 0.06, 0, fx + 0.3, fy + 0.06, 0.12, "wood2")
+    b.box(fx - 0.06, fy - 0.3, 0.08, fx + 0.06, fy + 0.3, 0.2, "wood2")
+    b.part("fire", glow=1, pivot=(fx, fy, 0.2), anim="pulse", speed=4.0)
+    b.box(fx - 0.18, fy - 0.18, 0.15, fx + 0.18, fy + 0.18, 0.45, "glow", part="fire")
+    b.box(fx - 0.1, fy - 0.1, 0.45, fx + 0.1, fy + 0.1, 0.7, "glow", part="fire")
+    b.box(fx - 0.04, fy - 0.04, 0.7, fx + 0.04, fy + 0.04, 0.85, "glow", part="fire")
+    # log seats
+    b.box(11.5, -19.3, 0, 11.75, -18.5, 0.28, "wood")
+    b.box(10.2, -20.2, 0, 11.0, -19.95, 0.28, "wood")
+    # lantern + hammock between pines
+    b.tree(12.6, -20.5, kind="pine", h=1.6)
+    b.tree(9.5, -20.6, kind="pine", h=1.5)
+    for k in range(9):
+        x = 9.7 + k * 0.32
+        z = 0.95 - 0.35 * math.sin(math.pi * k / 8)
+        b.box(x, -20.65, z - 0.06, x + 0.32, -20.35, z, "red" if k % 2 else "cream")
+    b.box(12.3, -18.0, 0, 12.36, -17.94, 1.0, "dark")
+    b.box(12.2, -18.07, 1.0, 12.46, -17.87, 1.25, "glow", part="glow")
+    # fireflies (night only)
+    b.part("flies", glow=1, night=1, pivot=(11.0, -18.0, 1.4), anim="bob", amp=0.25, speed=0.8)
+    for (x, y, z) in ((9.6, -16.0, 1.2), (10.4, -17.6, 1.9), (12.2, -19.4, 1.5), (9.9, -19.8, 2.1),
+                      (12.6, -15.8, 1.7), (11.4, -20.6, 1.3), (10.2, -15.6, 2.4)):
+        b.box(x - 0.04, y - 0.04, z, x + 0.04, y + 0.04, z + 0.08, "glowgreen", part="flies")
+    return M(door=(9.6, -15.6, 0), spot=(10.3, -18.1, 0), look=(10.3, -24, 0), action="sleep",
+             acc="nightcap", parent=36, via=[(5.0, -15.4, 0), (9.0, -15.4, 0)])
+
+
+# =============================================================== 8. CORAL COAST
+Z = -3.0
+
+
+@region("Coral Coast", "Beach Huts", "Striped beach huts, surfboards and an ice-cream cart.")
+def r38(b):
+    b.plot(19, -18, 25, -12, z=Z, c="sand", edge="sand", depth=3.2)
+    # shallow surf along the south
+    b.box(19.0, -18.0, Z - 0.3, 22.6, -16.4, Z + 0.03, "water", jitter=0.0, top="water2")
+    b.box(24.0, -18.0, Z - 0.3, 25.0, -16.4, Z + 0.03, "water", jitter=0.0, top="water2")
+    for (x0, x1) in ((19.0, 22.6), (24.0, 25.0)):
+        b.box(x0, -16.45, Z, x1, -16.3, Z + 0.05, "white", jitter=0.0)
+    # three huts
+    for i, (c1, c2) in enumerate((("red", "white"), ("teal", "white"), ("yellow", "cream"))):
+        hx = 19.5 + i * 1.05
+        y0, y1 = -14.4, -13.3
+        for k in range(4):
+            b.box(hx + k * 0.225, y0, Z, hx + (k + 1) * 0.225, y1, Z + 1.3, c1 if k % 2 == 0 else c2)
+        b.box(hx - 0.08, y0 - 0.08, Z + 1.3, hx + 0.98, y1 + 0.08, Z + 1.42, "white")
+        b.box(hx + 0.1, y0 - 0.05, Z + 1.42, hx + 0.8, y1 - 0.1, Z + 1.6, "white")
+        b.box(hx + 0.28, y0 - 0.04, Z, hx + 0.62, y0 + 0.01, Z + 0.9, "wood2")
+    # surfboards leaning on the huts
+    for (x, c) in ((19.3, "clay"), (20.45, "blue"), (21.5, "pink")):
+        b.box(x, -14.62, Z, x + 0.26, -14.52, Z + 1.5, c)
+        b.box(x + 0.1, -14.64, Z + 0.2, x + 0.16, -14.62, Z + 1.3, "white")
+    # towels + umbrella
+    for (x, y, c) in ((19.6, -15.8, "blue"), (20.9, -15.6, "red")):
+        b.box(x, y, Z, x + 0.9, y + 0.5, Z + 0.03, c)
+        b.box(x, y + 0.2, Z + 0.03, x + 0.9, y + 0.3, Z + 0.035, "white")
+    b.box(20.75, -15.25, Z, 20.82, -15.18, Z + 1.5, "dark")
+    for k in range(6):
+        b.box(20.0 + k * 0.27, -16.0, Z + 1.5, 20.27 + k * 0.27, -14.45, Z + 1.6,
+              "white" if k % 2 else "red")
+    # ice-cream cart
+    cx, cy = 24.3, -14.4
+    b.box(cx - 0.45, cy - 0.35, Z + 0.25, cx + 0.45, cy + 0.35, Z + 0.95, "white")
+    b.box(cx - 0.45, cy - 0.37, Z + 0.45, cx + 0.45, cy - 0.35, Z + 0.6, "pink")
+    for dx in (-0.3, 0.3):
+        b.box(cx + dx - 0.1, cy - 0.38, Z, cx + dx + 0.1, cy - 0.3, Z + 0.25, "dark")
+    b.box(cx - 0.03, cy - 0.03, Z + 0.95, cx + 0.03, cy + 0.03, Z + 1.7, "dark")
+    for k in range(5):
+        b.box(cx - 0.65 + k * 0.26, cy - 0.65, Z + 1.7, cx - 0.39 + k * 0.26, cy + 0.65, Z + 1.78,
+              "pink" if k % 2 == 0 else "white")
+    b.box(cx - 0.1, cy - 0.1, Z + 0.95, cx + 0.1, cy + 0.1, Z + 1.15, "cream2")
+    b.box(cx - 0.12, cy - 0.12, Z + 1.15, cx + 0.12, cy + 0.12, Z + 1.3, "pink")
+    # beach ball
+    b.part("ball", pivot=(21.8, -17.2, Z + 0.2), anim="bob", amp=0.08, speed=1.6)
+    b.box(21.6, -17.4, Z + 0.03, 22.0, -17.0, Z + 0.43, "white", part="ball")
+    b.box(21.58, -17.42, Z + 0.15, 22.02, -16.98, Z + 0.3, "red", part="ball")
+    return M(door=(23.3, -12.6, Z), spot=(22.1, -15.3, Z), look=(22.1, -22, Z), action="wave",
+             parent=11, via=[(15.2, -5.8, Z), (23.3, -5.8, Z)])
+
+
+@region("Coral Coast", "Seaside Carousel", "Painted horses going round and round to Claude FM.")
+def r39(b):
+    b.plot(13, -18, 19, -12, z=Z, c="path", edge="sand", depth=3.4)
+    cx, cy = 15.8, -15.4
+    b.disc(cx, cy, Z, Z + 0.25, 2.1, "cream2", step=0.35)
+    b.disc(cx, cy, Z + 0.25, Z + 0.32, 1.95, "wood", step=0.35)
+    b.box(cx - 0.18, cy - 0.18, Z + 0.32, cx + 0.18, cy + 0.18, Z + 2.6, "mustard")
+    b.disc(cx, cy, Z + 2.6, Z + 2.8, 2.2, "white", step=0.35)
+    for k in range(4):
+        b.disc(cx, cy, Z + 2.8 + k * 0.28, Z + 3.08 + k * 0.28, 2.1 - k * 0.5,
+               "red" if k % 2 == 0 else "white", step=0.35)
+    b.box(cx - 0.05, cy - 0.05, Z + 3.9, cx + 0.05, cy + 0.05, Z + 4.4, "dark")
+    b.box(cx + 0.05, cy - 0.02, Z + 4.15, cx + 0.45, cy + 0.02, Z + 4.4, "teal")
+    # lights around the canopy rim
+    for k in range(16):
+        a = k / 16 * math.tau
+        x, y = cx + 2.2 * math.cos(a), cy + 2.2 * math.sin(a)
+        b.box(x - 0.06, y - 0.06, Z + 2.62, x + 0.06, y + 0.06, Z + 2.74, "glow", part="glow")
+    # the horses and poles turn together
+    b.part("ride", pivot=(cx, cy, Z + 0.32), anim="spin", axis="y", speed=0.7)
+    cols = ["white", "lilac", "clay", "teal", "pink", "cream"]
+    for k in range(6):
+        a = k / 6 * math.tau
+        x, y = cx + 1.45 * math.cos(a), cy + 1.45 * math.sin(a)
+        b.box(x - 0.04, y - 0.04, Z + 0.32, x + 0.04, y + 0.04, Z + 2.6, "mustard", part="ride")
+        c = cols[k]
+        tx, ty = -math.sin(a), math.cos(a)  # facing along the circle
+        hz = Z + 0.8 + 0.25 * (k % 2)
+        b.box(x - 0.18 - abs(tx) * 0.2, y - 0.18 - abs(ty) * 0.2, hz, x + 0.18 + abs(tx) * 0.2,
+              y + 0.18 + abs(ty) * 0.2, hz + 0.35, c, part="ride")
+        b.box(x + tx * 0.35 - 0.1, y + ty * 0.35 - 0.1, hz + 0.25, x + tx * 0.35 + 0.1, y + ty * 0.35 + 0.1,
+              hz + 0.7, c, part="ride")
+        b.box(x - 0.08, y - 0.08, hz + 0.35, x + 0.08, y + 0.08, hz + 0.42, "red", part="ride")
+    # ticket booth + bunting
+    b.box(13.4, -13.6, Z, 14.4, -12.8, Z + 1.3, "teal")
+    b.box(13.3, -13.7, Z + 1.3, 14.5, -12.7, Z + 1.45, "white")
+    b.box(13.6, -13.62, Z + 0.6, 14.2, -13.6, Z + 1.0, "glow", part="glow")
+    b.lamp(18.4, -17.4, z=Z)
+    b.lamp(13.5, -17.4, z=Z)
+    return M(door=(18.4, -12.6, Z), spot=(17.6, -13.8, Z), look=(17.6, -20, Z), action="dance",
+             acc="headphones", parent=38)
+
+
+@region("Coral Coast", "Tide Pools", "Rock pools full of starfish, crabs and tiny treasures.")
+def r40(b):
+    b.plot(25, -18, 31, -12, z=Z, c="rock", edge="rock2", depth=3.0)
+    b.box(25.0, -18.0, Z, 31.0, -16.6, Z + 0.02, "sand", jitter=0.0)
+    pools = ((27.2, -14.0, 1.0, 0.7), (29.6, -13.4, 0.8, 0.6), (29.0, -15.8, 1.1, 0.6))
+    for (px, py, rx, ry) in pools:
+        b.box(px - rx - 0.15, py - ry - 0.15, Z, px + rx + 0.15, py + ry + 0.15, Z + 0.12, "rock2")
+        b.box(px - rx, py - ry, Z - 0.15, px + rx, py + ry, Z + 0.1, "water", jitter=0.0, top="water2")
+    # starfish
+    for (x, y, c) in ((27.0, -14.1, "pink"), (29.8, -13.5, "clay"), (28.6, -15.9, "yellow"),
+                      (26.0, -17.2, "red")):
+        z = Z + 0.11 if y > -16.6 else Z + 0.02
+        b.box(x - 0.2, y - 0.05, z, x + 0.2, y + 0.05, z + 0.05, c)
+        b.box(x - 0.05, y - 0.2, z, x + 0.05, y + 0.2, z + 0.05, c)
+    # anemones
+    for (x, y) in ((27.7, -13.7), (29.3, -16.0), (30.0, -13.2)):
+        for k in range(4):
+            a = k * 1.6
+            b.box(x + 0.08 * math.cos(a) - 0.03, y + 0.08 * math.sin(a) - 0.03, Z + 0.1,
+                  x + 0.08 * math.cos(a) + 0.03, y + 0.08 * math.sin(a) + 0.03, Z + 0.32, "lilac")
+    # boulders
+    for (x, y, s) in ((30.4, -12.5, 0.8), (25.6, -16.0, 0.6), (30.6, -17.2, 0.7), (28.2, -12.4, 0.5)):
+        b.box(x - s / 2, y - s / 2, Z, x + s / 2, y + s / 2, Z + s * 0.8, "rock3")
+    # a crab that scuttles
+    b.part("crab", pivot=(27.6, -17.2, Z), anim="bob", amp=0.04, speed=3.5)
+    b.box(27.35, -17.4, Z + 0.02, 27.85, -17.05, Z + 0.22, "clay", part="crab")
+    for dx in (-0.35, 0.35):
+        b.box(27.6 + dx - 0.08, -17.45, Z + 0.12, 27.6 + dx + 0.08, -17.3, Z + 0.28, "clay", part="crab")
+    for ex in (27.5, 27.7):
+        b.box(ex - 0.025, -17.42, Z + 0.22, ex + 0.025, -17.37, Z + 0.32, "dark", part="crab")
+    # shells
+    for (x, y) in ((26.4, -17.6), (28.9, -17.5), (30.2, -16.9)):
+        b.box(x - 0.08, y - 0.06, Z + 0.02, x + 0.08, y + 0.06, Z + 0.1, "cream")
+    return M(door=(25.6, -12.6, Z), spot=(26.2, -14.6, Z), look=(26.2, -20, Z), action="look",
+             parent=38, via=[(24.6, -12.6, Z)])
+
+
+@region("Coral Coast", "The Aquarium", "A domed aquarium. Clawd puts on goggles to say hi to the fish.")
+def r41(b):
+    b.plot(19, -24, 25, -18, z=Z, c="path", edge="sand", depth=3.6)
+    x0, x1, y0, y1 = 19.4, 22.4, -23.6, -20.6
+    b.box(x0, y0, Z, x1, y1, Z + 1.9, "cream")
+    b.box(x0 - 0.1, y0 - 0.1, Z + 1.9, x1 + 0.1, y1 + 0.1, Z + 2.05, "teal")
+    b.dome(20.9, -22.1, Z + 2.05, 1.4, "sky", layers=4, step=0.35)
+    b.box(20.75, -22.25, Z + 3.4, 21.05, -21.95, Z + 3.6, "glowblue", part="glow")
+    for k in range(6):
+        a = k / 6 * math.pi
+        b.box(20.9 - 1.45 * math.cos(a) - 0.05, -22.15, Z + 2.05, 20.9 - 1.45 * math.cos(a) + 0.05,
+              -22.05, Z + 2.05 + 1.2 * math.sin(a) + 0.2, "white")
+    # big front windows with fish silhouettes swimming past
+    for (wx0, wx1) in ((19.8, 20.6), (21.2, 22.0)):
+        b.box(wx0, y0 - 0.04, Z + 0.3, wx1, y0 + 0.01, Z + 1.6, "glowblue", part="glow")
+    for (fx, fz) in ((20.15, 0.9), (21.5, 1.25), (21.7, 0.65)):
+        b.box(fx - 0.18, y0 - 0.07, Z + fz - 0.08, fx + 0.1, y0 - 0.04, Z + fz + 0.08, "dark")
+        b.box(fx + 0.1, y0 - 0.07, Z + fz - 0.12, fx + 0.2, y0 - 0.04, Z + fz + 0.12, "dark")
+    b.box(20.7, y0 - 0.05, Z, 21.1, y0 + 0.01, Z + 1.1, "wood2")
+    # giant fish sign bobbing on the roof
+    b.part("sign", pivot=(23.6, -21.2, Z + 2.4), anim="bob", amp=0.12, speed=1.2)
+    b.box(23.58, -21.25, Z, 23.68, -21.15, Z + 2.0, "dark")
+    b.box(23.0, -21.3, Z + 2.0, 24.0, -21.1, Z + 2.7, "clay", part="sign")
+    b.box(24.0, -21.28, Z + 2.05, 24.4, -21.12, Z + 2.65, "clay", part="sign")
+    b.box(23.15, -21.32, Z + 2.4, 23.3, -21.3, Z + 2.55, "dark", part="sign")
+    # touch pool + entry
+    b.box(23.6, -23.6, Z, 24.8, -22.2, Z + 0.4, "rock2")
+    b.box(23.7, -23.5, Z + 0.2, 24.7, -22.3, Z + 0.38, "water", jitter=0.0, top="water2")
+    b.part("seal", pivot=(24.2, -22.9, Z + 0.4), anim="bob", amp=0.06, speed=1.7)
+    b.box(24.0, -23.1, Z + 0.35, 24.4, -22.7, Z + 0.7, "steel", part="seal")
+    b.box(24.05, -23.12, Z + 0.55, 24.35, -22.9, Z + 0.78, "steel", part="seal")
+    b.lamp(24.7, -23.7, z=Z)
+    return M(door=(23.3, -18.6, Z), spot=(23.0, -20.0, Z), look=(23.0, -26, Z), action="look",
+             acc="goggles", parent=38)
+
+
+@region("Coral Coast", "Shipwreck Lagoon", "An old shipwreck, a sandbar and a chest that glows at night.")
+def r42(b):
+    b.plot(13, -24, 19, -18, z=Z, c="sand", edge="sand", depth=3.4)
+    b.box(13.0, -24.0, Z - 0.35, 19.0, -19.6, Z + 0.03, "water", jitter=0.0, top="water2")
+    # sandbar island
+    b.box(13.6, -21.8, Z, 15.4, -20.4, Z + 0.1, "sand", jitter=0.0)
+    # the wreck, half sunk and tilted
+    for k in range(7):
+        x = 15.6 + k * 0.45
+        lift = 0.06 * k
+        w = 0.75 - abs(k - 3) * 0.08
+        b.box(x, -23.0 - w, Z - 0.3 + lift, x + 0.45, -23.0 + w, Z + 0.35 + lift, "wood2")
+        b.box(x, -23.0 - w + 0.08, Z + 0.35 + lift, x + 0.45, -23.0 + w - 0.08, Z + 0.4 + lift, "wood")
+    b.box(18.6, -23.4, Z + 0.4, 18.9, -22.6, Z + 1.2, "wood2")
+    b.box(16.9, -23.06, Z + 0.4, 17.05, -22.94, Z + 2.6, "wood2")
+    b.box(16.4, -23.06, Z + 2.0, 17.6, -22.98, Z + 2.08, "wood2")
+    b.box(16.5, -23.04, Z + 1.0, 17.5, -22.98, Z + 2.0, "cream2")
+    b.box(16.95, -23.1, Z + 1.3, 17.05, -23.04, Z + 1.7, "dark")
+    # treasure chest on the sandbar
+    b.box(14.2, -21.2, Z + 0.1, 14.8, -20.8, Z + 0.45, "wood")
+    b.box(14.18, -21.22, Z + 0.4, 14.82, -20.78, Z + 0.5, "mustard")
+    b.part("gold", glow=1, pivot=(14.5, -21.0, Z + 0.55), anim="pulse", speed=1.8)
+    b.box(14.28, -21.12, Z + 0.5, 14.72, -20.88, Z + 0.6, "yellow", part="gold")
+    # palm
+    for k in range(6):
+        b.box(13.95 + k * 0.05, -20.95, Z + 0.1 + k * 0.4, 14.15 + k * 0.05, -20.75, Z + 0.5 + k * 0.4,
+              "wood")
+    for (dx, dy) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        b.box(14.3 + min(0, dx) * 1.0 - 0.1, -20.85 + min(0, dy) * 1.0 - 0.1, Z + 2.4,
+              14.3 + max(0, dx) * 1.0 + 0.1, -20.85 + max(0, dy) * 1.0 + 0.1, Z + 2.55, "leaf3")
+    # bobbing barrel
+    b.part("barrel", pivot=(18.0, -20.6, Z), anim="bob", amp=0.06, speed=1.3)
+    b.box(17.8, -20.8, Z - 0.1, 18.2, -20.4, Z + 0.3, "wood", part="barrel")
+    b.box(17.78, -20.82, Z + 0.05, 18.22, -20.38, Z + 0.12, "dark", part="barrel")
+    return M(door=(18.4, -18.6, Z), spot=(17.4, -19.2, Z), look=(17.4, -26, Z), action="celebrate",
+             parent=41, via=[(19.6, -18.6, Z)])
+
+
+@region("Coral Coast", "Whale Watch Pier", "A long pier, binoculars and a friendly whale saying hello.")
+def r43(b):
+    b.plot(25, -24, 31, -18, z=Z, c="sand", edge="sand", depth=3.0)
+    b.box(25.0, -24.0, Z - 0.35, 31.0, -19.4, Z + 0.03, "water", jitter=0.0, top="water2")
+    # pier south from the beach
+    b.box(25.8, -23.6, Z + 0.05, 27.0, -19.0, Z + 0.22, "wood")
+    for y in (-19.6, -20.8, -22.0, -23.4):
+        for x in (25.8, 26.9):
+            b.box(x, y, Z - 0.4, x + 0.1, y + 0.1, Z + 0.7, "wood2")
+    b.box(25.8, -23.6, Z + 0.6, 25.9, -19.4, Z + 0.68, "wood2")
+    b.box(26.9, -23.6, Z + 0.6, 27.0, -19.4, Z + 0.68, "wood2")
+    # binoculars on a post
+    b.box(26.75, -23.2, Z + 0.22, 26.85, -23.1, Z + 1.0, "dark")
+    b.box(26.6, -23.3, Z + 1.0, 27.0, -23.0, Z + 1.18, "teal")
+    # the whale
+    b.part("whale", pivot=(29.4, -21.4, Z), anim="bob", amp=0.15, speed=0.6)
+    wx, wy = 29.4, -21.4
+    b.box(wx - 1.2, wy - 0.6, Z - 0.3, wx + 1.0, wy + 0.6, Z + 0.55, "blue", part="whale")
+    b.box(wx - 1.0, wy - 0.5, Z + 0.55, wx + 0.7, wy + 0.5, Z + 0.75, "blue", part="whale")
+    b.box(wx - 1.21, wy - 0.45, Z - 0.1, wx - 0.6, wy + 0.45, Z + 0.2, "cream2", part="whale")
+    b.box(wx - 1.05, wy - 0.62, Z + 0.3, wx - 0.9, wy - 0.6, Z + 0.42, "dark", part="whale")
+    b.box(wx + 1.0, wy - 0.25, Z + 0.1, wx + 1.5, wy + 0.25, Z + 0.35, "blue", part="whale")
+    b.box(wx + 1.4, wy - 0.6, Z + 0.3, wx + 1.7, wy + 0.6, Z + 0.45, "blue", part="whale")
+    b.part("spout", pivot=(wx - 0.2, wy, Z + 0.9), anim="bob", amp=0.25, speed=1.1)
+    for k in range(4):
+        b.box(wx - 0.3 - k * 0.08, wy - 0.08 - k * 0.08, Z + 0.8 + k * 0.3, wx - 0.1 + k * 0.08,
+              wy + 0.08 + k * 0.08, Z + 1.0 + k * 0.3, "white", part="spout")
+    # rowboat + buoy
+    b.part("buoy", pivot=(28.0, -23.4, Z), anim="bob", amp=0.05, speed=2.0)
+    b.box(27.85, -23.55, Z - 0.1, 28.15, -23.25, Z + 0.35, "red", part="buoy")
+    b.box(27.84, -23.56, Z + 0.1, 28.16, -23.24, Z + 0.2, "white", part="buoy")
+    b.box(29.8, -19.0, Z, 30.8, -18.4, Z + 0.3, "wood")
+    b.box(29.9, -18.9, Z + 0.3, 30.7, -18.5, Z + 0.33, "cream2")
+    return M(door=(26.4, -18.6, Z), spot=(26.4, -22.6, Z + 0.22), look=(30, -21.4, Z), action="wave",
+             parent=41, via=[(24.6, -18.6, Z)])
+
+
+# =============================================================== 9. FESTIVAL HILL
+def stone_lantern(b, x, y, z=0.0):
+    b.box(x - 0.2, y - 0.2, z, x + 0.2, y + 0.2, z + 0.12, "rock2")
+    b.box(x - 0.07, y - 0.07, z + 0.12, x + 0.07, y + 0.07, z + 0.6, "rock2")
+    b.box(x - 0.18, y - 0.18, z + 0.6, x + 0.18, y + 0.18, z + 0.9, "glow", part="glow")
+    b.box(x - 0.28, y - 0.28, z + 0.9, x + 0.28, y + 0.28, z + 1.0, "rock2")
+    b.box(x - 0.1, y - 0.1, z + 1.0, x + 0.1, y + 0.1, z + 1.12, "rock2")
+
+
+@region("Festival Hill", "Koi Garden", "Raked gravel, a moon gate and koi circling a still pond.")
+def r44(b):
+    b.plot(12, 16, 18, 22, depth=3.8)
+    stones(b, [(12.6 + i * 0.6, 16.6) for i in range(10)], s=0.42)
+    stones(b, [(12.6, 17.2 + i * 0.6) for i in range(8)], s=0.42)
+    # raked gravel bed
+    b.box(13.4, 17.4, 0, 16.9, 18.2, 0.04, "cream2", jitter=0.0)
+    for k in range(5):
+        b.box(13.5 + k * 0.72, 17.45, 0.04, 13.8 + k * 0.72, 18.15, 0.06, "cream")
+    # koi pond
+    px, py = 15.6, 19.6
+    b.box(13.6, 18.5, -0.25, 17.6, 20.7, 0.03, "water", jitter=0.0, top="water2")
+    for (x0, y0, x1, y1) in ((13.5, 18.4, 17.7, 18.5), (13.5, 20.7, 17.7, 20.8), (13.5, 18.5, 13.6, 20.7),
+                             (17.6, 18.5, 17.7, 20.7)):
+        b.box(x0, y0, -0.02, x1, y1, 0.08, "rock")
+    b.part("koi", pivot=(px, py, 0.04), anim="spin", axis="y", speed=0.45)
+    for k, c in enumerate(("clay", "white", "clay", "yellow")):
+        a = k / 4 * math.tau
+        x, y = px + 1.2 * math.cos(a), py + 0.7 * math.sin(a)
+        b.box(x - 0.18, y - 0.08, 0.04, x + 0.18, y + 0.08, 0.1, c, part="koi")
+        b.box(x - 0.06, y - 0.06, 0.1, x + 0.06, y + 0.04, 0.11, "white" if c != "white" else "clay",
+              part="koi")
+    for (x, y) in ((14.3, 19.0), (16.9, 20.2)):
+        b.box(x - 0.2, y - 0.2, 0.03, x + 0.2, y + 0.2, 0.05, "leaf3")
+    # moon gate (circular opening in a white wall), back left
+    gx, gy = 14.4, 21.5
+    for k in range(10):
+        z0, z1 = k * 0.25, (k + 1) * 0.25
+        zc = (z0 + z1) / 2 - 1.1
+        half = math.sqrt(max(0.0, 0.95 ** 2 - zc ** 2)) if abs(zc) < 0.95 else 0.0
+        if half:
+            b.box(gx - 1.3, gy - 0.12, z0, gx - half, gy + 0.12, z1, "white")
+            b.box(gx + half, gy - 0.12, z0, gx + 1.3, gy + 0.12, z1, "white")
+        else:
+            b.box(gx - 1.3, gy - 0.12, z0, gx + 1.3, gy + 0.12, z1, "white")
+    b.box(gx - 1.45, gy - 0.25, 2.5, gx + 1.45, gy + 0.25, 2.65, "roof2")
+    # tiered pavilion, back right
+    tx, ty = 16.8, 21.2
+    b.box(tx - 0.55, ty - 0.55, 0, tx + 0.55, ty + 0.55, 0.9, "red")
+    for k in range(3):
+        z = 0.9 + k * 0.8
+        r = 0.95 - k * 0.18
+        b.box(tx - r, ty - r, z, tx + r, ty + r, z + 0.14, "charcoal")
+        b.box(tx - r + 0.2, ty - r + 0.2, z + 0.14, tx + r - 0.2, ty + r - 0.2, z + 0.24, "charcoal")
+        if k < 2:
+            b.box(tx - 0.4 + k * 0.08, ty - 0.4 + k * 0.08, z + 0.24, tx + 0.4 - k * 0.08, ty + 0.4 - k * 0.08,
+                  z + 0.8, "red")
+    b.box(tx - 0.04, ty - 0.04, 3.3, tx + 0.04, ty + 0.04, 3.9, "mustard")
+    b.box(tx - 0.2, ty - 0.56, 0.3, tx + 0.2, ty - 0.54, 0.7, "glow", part="glow")
+    stone_lantern(b, 13.8, 20.95)
+    stone_lantern(b, 17.35, 17.65)
+    b.tree(17.6, 18.4, kind="pine", h=1.6)
+    b.bush(13.2, 21.6, s=0.5)
+    return M(door=(12.6, 16.6, 0), spot=(15.4, 17.8, 0.06), look=(15.4, 12, 0), action="look",
+             parent=14, via=[(11.8, 14.0, 0), (11.8, 16.6, 0)])
+
+
+@region("Festival Hill", "Cherry Blossom Hill", "A blossom tree on a little hill. Petals drift while you read.")
+def r45(b):
+    b.plot(18, 16, 24, 22, c="grass3", edge="grass", depth=3.6)
+    stones(b, [(18.6 + i * 0.6, 16.6) for i in range(10)], s=0.42)
+    stones(b, [(18.6, 17.2 + i * 0.6) for i in range(8)], s=0.42)
+    # the hill
+    for k, (x0, y0, x1, y1) in enumerate(((19.6, 18.0, 23.8, 21.8), (20.2, 18.6, 23.4, 21.4),
+                                          (20.8, 19.2, 23.0, 21.0))):
+        b.box(x0, y0, k * 0.3, x1, y1, (k + 1) * 0.3, ("grass3", "grass", "grass3")[k], jitter=0.02)
+    # blossom tree
+    tx, ty, tz = 21.9, 20.1, 0.9
+    b.box(tx - 0.2, ty - 0.2, tz, tx + 0.2, ty + 0.2, tz + 1.6, "wood")
+    b.box(tx - 0.7, ty - 0.08, tz + 1.3, tx + 0.1, ty + 0.08, tz + 1.42, "wood")
+    for (dx, dy, dz, r) in ((0, 0, 1.6, 1.05), (-0.8, 0.15, 1.4, 0.65), (0.7, -0.25, 1.5, 0.65),
+                            (0.1, 0.3, 2.3, 0.75), (-0.35, -0.45, 1.95, 0.55)):
+        b.box(tx + dx - r, ty + dy - r, tz + dz, tx + dx + r, ty + dy + r, tz + dz + r * 1.0,
+              "pink", jitter=0.05)
+    for (dx, dy, dz) in ((-0.9, -0.75, 1.6), (1.2, 0.2, 2.0), (0.4, -1.0, 2.5), (-1.3, 0.5, 2.0)):
+        b.box(tx + dx - 0.12, ty + dy - 0.12, tz + dz, tx + dx + 0.12, ty + dy + 0.12, tz + dz + 0.2, "white")
+    # swing
+    b.box(tx - 0.75, ty - 0.05, tz - 0.4, tx - 0.71, ty - 0.01, tz + 1.3, "dark")
+    b.box(tx - 0.45, ty - 0.05, tz - 0.4, tx - 0.41, ty - 0.01, tz + 1.3, "dark")
+    b.box(tx - 0.8, ty - 0.15, tz - 0.45, tx - 0.36, ty + 0.1, tz - 0.38, "wood2")
+    # drifting petals
+    b.part("petals", pivot=(tx, ty, tz + 1.5), anim="spin", axis="y", speed=0.35)
+    rng = b.rng
+    for _ in range(14):
+        a, rr = rng.uniform(0, math.tau), rng.uniform(1.6, 2.6)
+        x, y, z = tx + rr * math.cos(a), ty + rr * math.sin(a), tz + rng.uniform(-0.5, 1.8)
+        b.box(x - 0.06, y - 0.06, z, x + 0.06, y + 0.06, z + 0.03, "pink", part="petals")
+    # picnic blanket + basket at the foot
+    b.box(19.4, 16.9, 0, 20.6, 17.8, 0.03, "red", jitter=0.0)
+    for k in range(4):
+        b.box(19.4 + k * 0.3, 16.9, 0.03, 19.55 + k * 0.3, 17.8, 0.035, "white", jitter=0.0)
+    b.box(20.8, 17.1, 0, 21.3, 17.5, 0.3, "wood")
+    b.box(20.95, 17.28, 0.3, 21.15, 17.32, 0.5, "wood2")
+    for (x, y) in ((23.7, 21.6), (19.2, 21.6)):
+        b.flower(x, y)
+    b.bush(23.6, 17.6, c="pink", s=0.5)
+    return M(door=(18.6, 16.6, 0), spot=(20.0, 17.3, 0.03), look=(20.0, 12, 0), action="read", acc="book",
+             parent=44)
+
+
+@region("Festival Hill", "Ferris Wheel", "The big wheel. On a clear day you can see every island.")
+def r46(b):
+    b.plot(24, 16, 30, 22, c="path", edge="grass2", depth=3.6)
+    stones(b, [(24.6 + i * 0.6, 16.6) for i in range(4)], s=0.42)
+    cx, cy, cz, R = 27.4, 19.8, 4.4, 3.6
+    # A-frame supports either side of the wheel
+    for sy in (cy - 0.45, cy + 0.45):
+        for k in range(12):
+            t = k / 12
+            for sx in (-1, 1):
+                x = cx + sx * 2.0 * (1 - t)
+                z = cz * t
+                b.box(x - 0.12, sy - 0.08, z, x + 0.12, sy + 0.08, z + cz / 12 + 0.02, "steel")
+    b.box(cx - 0.1, cy - 0.5, cz - 0.1, cx + 0.1, cy + 0.5, cz + 0.1, "dark")
+    # the wheel (frame) and its lights spin together about the hub
+    b.part("wheel", pivot=(cx, cy, cz), anim="spin", axis="z", speed=0.22)
+    b.part("wheel_lights", glow=1, pivot=(cx, cy, cz), anim="spin", axis="z", speed=0.22)
+    n = 36
+    for k in range(n):
+        a = k / n * math.tau
+        x, z = cx + R * math.cos(a), cz + R * math.sin(a)
+        b.box(x - 0.17, cy - 0.3, z - 0.17, x + 0.17, cy + 0.3, z + 0.17, "white", part="wheel")
+        if k % 3 == 0:
+            b.box(x - 0.06, cy - 0.34, z - 0.06, x + 0.06, cy - 0.3, z + 0.06, "glow", part="wheel_lights")
+    for k in range(12):
+        a = k / 12 * math.tau
+        for t in (0.25, 0.5, 0.75):
+            x, z = cx + R * t * math.cos(a), cz + R * t * math.sin(a)
+            b.box(x - 0.05, cy - 0.05, z - 0.05, x + 0.05, cy + 0.05, z + 0.05, "steel", part="wheel")
+    cols = ["red", "teal", "yellow", "blue", "pink", "clay", "lilac", "leaf3"]
+    for k in range(8):
+        a = k / 8 * math.tau
+        x, z = cx + (R + 0.1) * math.cos(a), cz + (R + 0.1) * math.sin(a)
+        b.box(x - 0.32, cy - 0.3, z - 0.32, x + 0.32, cy + 0.3, z + 0.32, cols[k], part="wheel")
+        b.box(x - 0.34, cy - 0.32, z + 0.32, x + 0.34, cy + 0.32, z + 0.38, "white", part="wheel")
+    b.box(cx - 0.3, cy - 0.3, cz - 0.3, cx + 0.3, cy + 0.3, cz + 0.3, "red", part="wheel")
+    # boarding platform + ticket booth
+    b.box(cx - 1.0, cy - 1.0, 0, cx + 1.0, cy + 1.0, 0.25, "cream2")
+    b.box(24.4, 20.4, 0, 25.4, 21.4, 1.3, "red")
+    b.box(24.3, 20.3, 1.3, 25.5, 21.5, 1.45, "white")
+    b.box(24.6, 20.36, 0.6, 25.2, 20.4, 1.0, "glow", part="glow")
+    b.lamp(29.6, 16.6)
+    return M(door=(24.6, 16.6, 0), spot=(25.6, 17.6, 0), look=(25.6, 12, 0), action="wave",
+             parent=45)
+
+
+@region("Festival Hill", "Claude FM Stage", "The open-air stage where Claude FM plays live. Clawd headlines.")
+def r47(b):
+    b.plot(12, 22, 18, 28, depth=4.0)
+    stones(b, [(12.6, 22.6 + i * 0.6) for i in range(6)], s=0.42)
+    # stage platform + steps on the west
+    b.box(13.2, 25.0, 0, 17.8, 27.8, 0.6, "charcoal")
+    b.box(13.2, 24.95, 0.45, 17.8, 25.0, 0.6, "clay")
+    for k in range(3):
+        b.box(12.9 + k * 0.1, 25.4, k * 0.2, 13.2, 26.6, (k + 1) * 0.2, "steel")
+    # band-shell arch behind
+    for k in range(9):
+        a = k / 8 * math.pi
+        x = 15.5 - 2.3 * math.cos(a)
+        z = 0.6 + 2.8 * math.sin(a)
+        b.box(x - 0.3, 27.4, 0.6, x + 0.3, 27.8, z + 0.25, "white" if k % 2 == 0 else "cream2")
+    b.box(13.4, 27.75, 0.6, 17.6, 27.8, 2.9, "clay")
+    # big FM speakers
+    for x in (13.5, 17.5):
+        b.box(x - 0.35, 25.05, 0.6, x + 0.35, 25.6, 1.9, "dark")
+        for zz in (0.95, 1.5):
+            b.box(x - 0.2, 25.02, zz - 0.15, x + 0.2, 25.05, zz + 0.15, "charcoal")
+    # spotlight truss + pulsing lights
+    for x in (13.3, 17.7):
+        b.box(x - 0.06, 24.9, 0, x + 0.06, 25.02, 3.6, "steel")
+    b.box(13.3, 24.9, 3.6, 17.7, 25.02, 3.7, "steel")
+    b.part("spots", glow=1, pivot=(15.5, 24.95, 3.5), anim="pulse", speed=3.0)
+    for k, c in enumerate(("glowpink", "glowblue", "glow", "glowblue", "glowpink")):
+        x = 13.9 + k * 0.8
+        b.box(x - 0.14, 24.88, 3.3, x + 0.14, 25.04, 3.56, c, part="spots")
+    # benches for the crowd
+    for row in range(2):
+        y = 23.0 + row * 0.9
+        b.box(13.6, y, 0.3, 17.6, y + 0.35, 0.38, "wood")
+        for x in (13.7, 15.5, 17.4):
+            b.box(x, y + 0.05, 0, x + 0.1, y + 0.3, 0.3, "wood2")
+    # floating notes
+    b.part("notes", pivot=(15.5, 26.5, 3.0), anim="bob", amp=0.2, speed=1.4)
+    note(b, "notes", 14.2, 26.6, 2.6)
+    note(b, "notes", 16.4, 26.4, 3.1)
+    return M(door=(12.6, 25.9, 0), spot=(15.2, 26.2, 0.6), look=(15.2, 20, 0), action="dance",
+             acc="headphones", parent=44)
+
+
+@region("Festival Hill", "Pixel Arcade", "Neon, high scores and a claw machine full of tiny Clawds.")
+def r48(b):
+    b.plot(18, 22, 24, 28, c="path", edge="grass2", depth=3.8)
+    stones(b, [(18.6 + i * 0.6, 22.6) for i in range(10)], s=0.42)
+    stones(b, [(18.6, 23.2 + i * 0.6) for i in range(8)], s=0.42)
+    x0, x1, y0, y1 = 19.6, 23.6, 24.6, 27.6
+    b.box(x0, y0, 0, x1, y1, 2.6, "charcoal")
+    b.box(x0 - 0.1, y0 - 0.1, 2.6, x1 + 0.1, y1 + 0.1, 2.75, "dark")
+    # neon sign + trim
+    b.part("neon", glow=1, pivot=(21.6, y0 - 0.1, 3.3), anim="pulse", speed=2.2)
+    b.box(20.0, y0 - 0.12, 2.8, 23.2, y0 - 0.02, 3.7, "dark")
+    for k, c in enumerate(("glowpink", "glowblue", "glowpink", "glowblue", "glowpink")):
+        b.box(20.25 + k * 0.6, y0 - 0.16, 3.0, 20.6 + k * 0.6, y0 - 0.12, 3.5, c, part="neon")
+    b.box(x0, y0 - 0.03, 2.45, x1, y0 + 0.01, 2.52, "glowpink", part="glow")
+    b.box(21.2, y0 - 0.04, 0, 22.0, y0 + 0.01, 1.6, "glowblue", part="glow")
+    # cabinets out front
+    for k, c in enumerate(("red", "blue", "yellow")):
+        x = 20.0 + k * 0.7 if k < 2 else 22.6
+        b.box(x - 0.25, 23.8, 0, x + 0.25, 24.3, 1.5, c)
+        b.box(x - 0.2, 23.78, 0.95, x + 0.2, 23.8, 1.3, "glowblue" if k != 1 else "glowgreen", part="glow")
+        b.box(x - 0.25, 23.6, 0.7, x + 0.25, 23.8, 0.8, "charcoal")
+        b.box(x - 0.1, 23.65, 0.8, x - 0.06, 23.7, 0.9, "red")
+    # claw machine with tiny Clawds inside
+    mx, my = 23.2, 23.65
+    b.box(mx - 0.4, my - 0.4, 0, mx + 0.4, my + 0.4, 0.8, "pink")
+    b.box(mx - 0.36, my - 0.36, 0.8, mx + 0.36, my + 0.36, 1.6, "glowblue", part="glow")
+    b.box(mx - 0.42, my - 0.42, 1.6, mx + 0.42, my + 0.42, 1.8, "pink")
+    for (dx, dy) in ((-0.16, -0.38), (0.12, -0.38)):
+        b.box(mx + dx - 0.1, my + dy - 0.02, 0.85, mx + dx + 0.1, my + dy, 0.98, "clay")
+    b.lamp(23.7, 27.7)
+    return M(door=(18.6, 22.6, 0), spot=(20.35, 23.0, 0), look=(20.35, 18, 0), action="celebrate",
+             parent=45)
+
+
+@region("Festival Hill", "Lantern Lake", "Paper lanterns drifting over a dark lake. Make a wish.")
+def r49(b):
+    b.plot(24, 22, 30, 28, depth=3.6)
+    stones(b, [(24.6 + i * 0.6, 22.6) for i in range(3)], s=0.42)
+    b.box(25.4, 23.6, -0.25, 29.6, 27.6, 0.03, "water", jitter=0.0, top="water2")
+    for (x0, y0, x1, y1) in ((25.3, 23.5, 29.7, 23.6), (25.3, 27.6, 29.7, 27.7), (25.3, 23.6, 25.4, 27.6),
+                             (29.6, 23.6, 29.7, 27.6)):
+        b.box(x0, y0, -0.02, x1, y1, 0.08, "rock")
+    # dock
+    b.box(24.85, 23.0, 0.05, 26.15, 25.6, 0.16, "wood")
+    for (x, y) in ((24.85, 24.4), (26.05, 24.4), (24.85, 25.5), (26.05, 25.5)):
+        b.box(x, y, -0.3, x + 0.1, y + 0.1, 0.45, "wood2")
+    # rowboat
+    b.part("boat", pivot=(27.4, 24.4, 0), anim="bob", amp=0.04, speed=1.3)
+    b.box(26.7, 24.1, -0.05, 28.1, 24.7, 0.2, "red", part="boat")
+    b.box(26.8, 24.2, 0.2, 28.0, 24.6, 0.24, "wood", part="boat")
+    # floating lanterns (glow) - two groups bobbing out of phase
+    rng = b.rng
+    for key, sp in (("lanterns", 0.8), ("lanterns2", 0.6)):
+        b.part(key, glow=1, pivot=(27.5, 25.6, 1.5), anim="bob", amp=0.18, speed=sp)
+        for _ in range(7):
+            x, y, z = rng.uniform(25.8, 29.3), rng.uniform(24.0, 27.3), rng.uniform(0.6, 3.2)
+            b.box(x - 0.13, y - 0.13, z, x + 0.13, y + 0.13, z + 0.3, rng.choice(["glow", "glow", "glowpink"]),
+                  part=key)
+    # lanterns sitting on the water
+    for (x, y) in ((28.6, 26.4), (26.6, 26.9), (29.0, 24.2)):
+        b.box(x - 0.1, y - 0.1, 0.03, x + 0.1, y + 0.1, 0.25, "glow", part="glow")
+    b.tree(29.6, 22.6, kind="round", h=1.6)
+    b.tree(24.5, 27.4, kind="pine", h=2.2)
+    return M(door=(25.5, 22.6, 0), spot=(25.5, 25.0, 0.16), look=(25.5, 18, 0), action="look",
+             parent=48)
+
+
+@region("Festival Hill", "The Great Clawd", "A monument to every focus block you finished. Fireworks!")
+def r50(b):
+    b.plot(12, 28, 30, 35, c="grass3", edge="grass2", depth=5.0)
+    stones(b, [(18.6, 28.6 + i * 0.6) for i in range(3)], s=0.42)
+    # plaza
+    b.box(16.6, 29.0, 0, 25.4, 34.6, 0.06, "path", jitter=0.0)
+    # stepped pedestal
+    cx, cy = 21.0, 32.6
+    for k, (hw, hd) in enumerate(((4.2, 2.0), (3.8, 1.7), (3.5, 1.45))):
+        b.box(cx - hw, cy - hd, 0.06 + k * 0.3, cx + hw, cy + hd, 0.36 + k * 0.3, ("cream2", "cream", "cream2")[k])
+    base = 0.96
+    S = 1.05  # one sprite unit, Clawd's own U scaled 5.25x
+    hw, hd = 3 * S, 1.4 * S
+    legz = 1 * S
+    # legs (4 across, doubled front/back)
+    for lx in (-2.5, -1.5, 1.0, 2.0):
+        for yy in (cy - hd + 0.35 * S, cy + hd - 0.35 * S):
+            b.box(cx + lx * S, yy - 0.3 * S, base, cx + (lx + 0.5) * S, yy + 0.3 * S, base + legz + 0.02, "clay")
+    # body
+    b.box(cx - hw, cy - hd, base + legz, cx + hw, cy + hd, base + legz + 4 * S, "clay", rough=(0.4, 0.0))
+    # nubs
+    b.box(cx - hw - S, cy - 0.8 * S, base + legz + S, cx - hw, cy + 0.8 * S, base + legz + 2 * S, "clay")
+    b.box(cx + hw, cy - 0.8 * S, base + legz + S, cx + hw + S, cy + 0.8 * S, base + legz + 2 * S, "clay")
+    # eyes
+    for ex in (-2.0, 1.5):
+        b.box(cx + ex * S, cy - hd - 0.04, base + legz + 2 * S, cx + (ex + 0.5) * S, cy - hd + 0.05,
+              base + legz + 3 * S, "dark", rough=(0.12, 0.0))
+    top = base + legz + 4 * S
+    # a giant party hat
+    for k in range(6):
+        r = 1.0 - k * 0.16
+        b.box(cx - r, cy - r, top + k * 0.35, cx + r, cy + r, top + (k + 1) * 0.35,
+              "yellow" if k % 2 == 0 else "pink")
+    b.box(cx - 0.15, cy - 0.15, top + 2.1, cx + 0.15, cy + 0.15, top + 2.4, "red")
+    # plaque
+    b.box(cx - 0.9, cy - 2.05, 0.2, cx + 0.9, cy - 2.0, 0.6, "mustard")
+    # flag poles + bunting
+    for x in (16.8, 25.2):
+        b.box(x - 0.06, 29.2, 0, x + 0.06, 29.32, 4.2, "steel")
+        b.box(x + 0.06, 29.22, 3.6, x + 0.86, 29.3, 4.1, "clay")
+    for k in range(16):
+        x = 16.9 + k * 0.52
+        z = 3.9 - 0.6 * math.sin(math.pi * k / 15)
+        b.box(x, 29.24, z - 0.25, x + 0.3, 29.28, z, ("red", "yellow", "teal", "pink")[k % 4])
+    # lamps around the plaza
+    for (x, y) in ((16.9, 34.2), (25.1, 34.2), (13.0, 29.0), (29.0, 29.0)):
+        b.lamp(x, y)
+    for (x, y) in ((13.4, 33.8), (28.6, 33.6), (14.6, 30.8), (27.4, 31.0)):
+        b.tree(x, y, kind="round" if x < 20 else "pine")
+    # fireworks bursting above (three colours, pulsing at different speeds)
+    for key, c, (fx, fy, fz), sp in (("fwA", "glowpink", (17.0, 33.5, 11.0), 2.6),
+                                     ("fwB", "glow", (21.5, 34.0, 13.0), 2.0),
+                                     ("fwC", "glowblue", (25.5, 33.5, 10.5), 3.1)):
+        b.part(key, glow=1, pivot=(fx, fy, fz), anim="pulse", speed=sp)
+        for k in range(12):
+            a = k / 12 * math.tau
+            for rr in (0.7, 1.4):
+                x, z = fx + rr * math.cos(a), fz + rr * math.sin(a)
+                s = 0.16 if rr < 1 else 0.12
+                b.box(x - s, fy - s, z - s, x + s, fy + s, z + s, c, part=key)
+        b.box(fx - 0.2, fy - 0.2, fz - 0.2, fx + 0.2, fy + 0.2, fz + 0.2, c, part=key)
+    # confetti drifting down
+    b.part("confetti", pivot=(cx, cy, 6.0), anim="spin", axis="y", speed=0.3)
+    rng = b.rng
+    for _ in range(24):
+        a, rr = rng.uniform(0, math.tau), rng.uniform(1.0, 5.5)
+        x, y, z = cx + rr * math.cos(a), cy - 0.5 + rr * 0.4 * math.sin(a), rng.uniform(3.0, 9.0)
+        b.box(x - 0.07, y - 0.07, z, x + 0.07, y + 0.07, z + 0.03,
+              rng.choice(["red", "yellow", "teal", "pink", "lilac"]), part="confetti")
+    return M(door=(18.6, 28.6, 0), spot=(21.0, 29.9, 0.06), look=(21.0, 24, 0), action="celebrate",
+             acc="partyhat", parent=48)

@@ -120,7 +120,7 @@ export class World {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.minDistance = 5;
-    this.controls.maxDistance = 95;
+    this.controls.maxDistance = 125;
     this.controls.maxPolarAngle = Math.PI * 0.47;
     this.controls.minPolarAngle = Math.PI * 0.12;
     this.controls.target.set(0, 0.6, 0);
@@ -142,14 +142,14 @@ export class World {
     this.sun.shadow.bias = -0.0008;
     this.sun.shadow.normalBias = 0.03;
     const sc = this.sun.shadow.camera;
-    sc.left = -48;
-    sc.right = 48;
-    sc.top = 48;
-    sc.bottom = -48;
+    sc.left = -58;
+    sc.right = 58;
+    sc.top = 58;
+    sc.bottom = -58;
     sc.near = 1;
-    sc.far = 160;
+    sc.far = 190;
     this.scene.add(this.sun, this.sun.target);
-    this.fog = new THREE.Fog(0xe9e1d3, 70, 190);
+    this.fog = new THREE.Fog(0xe9e1d3, 95, 240);
     this.scene.fog = this.fog;
     this.scene.background = this.sky;
 
@@ -391,7 +391,7 @@ export class World {
     this.clawd.play('look');
     await wait(1900);
     await new Promise<void>((res) => this.goTo(i, res));
-    this.clawd.wear(i === 30 ? 'partyhat' : m.acc);
+    this.clawd.wear(i === this.maxRegion ? 'partyhat' : m.acc);
     this.clawd.play(i % 6 === 0 ? 'celebrate' : m.action);
     this.prefetch(i + 1);
     this.busy = false;
@@ -437,7 +437,7 @@ export class World {
     for (const r of this.regions.values()) box.expandByPoint(v3(r.meta.focus));
     const c = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3()).length();
-    const dist = Math.max(24, size * 1.0 + 14);
+    const dist = Math.min(118, Math.max(24, size * 1.12 + 12));
     if (instant) {
       this.controls.target.copy(c);
       const dir = new THREE.Vector3(0.55, 0.62, 0.95).normalize();
@@ -497,8 +497,9 @@ export class World {
     this.sun.intensity = THREE.MathUtils.lerp(3.5, 0.55, night);
     this.sun.color.set(night > 0.5 ? 0xa9bdff : night > 0.1 ? 0xffd2a6 : 0xfff1dc);
     const ang = THREE.MathUtils.lerp(0.9, 0.55, night);
-    this.sun.position.set(Math.cos(ang) * 40, 60, Math.sin(ang) * 50);
-    this.sun.target.position.set(0, 0, 0);
+    const c = this.manifest?.center ?? [0, 0, 0];
+    this.sun.position.set(c[0] + Math.cos(ang) * 40, 60, c[2] + Math.sin(ang) * 50);
+    this.sun.target.position.set(c[0], 0, c[2]);
     const env = this.skyEnv.update(night, this.sun.position);
     if (env) this.scene.environment = env;
     this.post.setNight(night);

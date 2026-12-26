@@ -1456,12 +1456,841 @@
     "scale": 5.10936,
     "res": 512
    }
+  },
+  {
+   "id": 31,
+   "file": "world/region_31.glb",
+   "chapter": "Orchard Vale",
+   "title": "Apple Orchard",
+   "blurb": "Rows of apple trees south of the village. Pick one for later.",
+   "parent": 1,
+   "door": [
+    5.0,
+    0,
+    3.6
+   ],
+   "spot": [
+    5.0,
+    0,
+    6.6
+   ],
+   "look": [
+    5.0,
+    0,
+    12
+   ],
+   "via": [],
+   "action": "look",
+   "acc": null,
+   "focus": [
+    5.987,
+    -0.483,
+    6.0
+   ],
+   "radius": 5.06,
+   "boxes": 109,
+   "lm": {
+    "file": "world/lm/region_31.webp",
+    "scale": 5.13323,
+    "res": 512
+   }
+  },
+  {
+   "id": 32,
+   "file": "world/region_32.glb",
+   "chapter": "Orchard Vale",
+   "title": "Red Barn",
+   "blurb": "A big red barn, a silo and a rooster who never stops turning.",
+   "parent": 31,
+   "door": [
+    9.6,
+    0,
+    3.6
+   ],
+   "spot": [
+    9.9,
+    0,
+    7.6
+   ],
+   "look": [
+    9.9,
+    0,
+    12
+   ],
+   "via": [
+    [
+     9.0,
+     0,
+     3.6
+    ]
+   ],
+   "action": "hammer",
+   "acc": "hammer",
+   "focus": [
+    11.0,
+    0.504,
+    6.0
+   ],
+   "radius": 5.52,
+   "boxes": 45,
+   "lm": {
+    "file": "world/lm/region_32.webp",
+    "scale": 4.95763,
+    "res": 512
+   }
+  },
+  {
+   "id": 33,
+   "file": "world/region_33.glb",
+   "chapter": "Orchard Vale",
+   "title": "Pumpkin Patch",
+   "blurb": "Vines, wheelbarrows and one pumpkin that got far too big.",
+   "parent": 31,
+   "door": [
+    5.0,
+    0,
+    9.6
+   ],
+   "spot": [
+    5.0,
+    0,
+    12.4
+   ],
+   "look": [
+    5.0,
+    0,
+    18
+   ],
+   "via": [],
+   "action": "wave",
+   "acc": null,
+   "focus": [
+    6.0,
+    -0.973,
+    12.0
+   ],
+   "radius": 5.05,
+   "boxes": 96,
+   "lm": {
+    "file": "world/lm/region_33.webp",
+    "scale": 5.23158,
+    "res": 512
+   }
+  },
+  {
+   "id": 34,
+   "file": "world/region_34.glb",
+   "chapter": "Orchard Vale",
+   "title": "Beehive Meadow",
+   "blurb": "Wildflowers, busy bees and a little honey stand.",
+   "parent": 33,
+   "door": [
+    9.6,
+    0,
+    9.6
+   ],
+   "spot": [
+    9.8,
+    0,
+    12.6
+   ],
+   "look": [
+    9.8,
+    0,
+    18
+   ],
+   "via": [
+    [
+     9.0,
+     0,
+     9.6
+    ]
+   ],
+   "action": "sip",
+   "acc": "mug",
+   "focus": [
+    11.271,
+    0.081,
+    11.729
+   ],
+   "radius": 5.32,
+   "boxes": 90,
+   "lm": {
+    "file": "world/lm/region_34.webp",
+    "scale": 5.25947,
+    "res": 512
+   }
+  },
+  {
+   "id": 35,
+   "file": "world/region_35.glb",
+   "chapter": "Orchard Vale",
+   "title": "Sunflower Field",
+   "blurb": "Sunflowers taller than Clawd, and a very polite scarecrow.",
+   "parent": 33,
+   "door": [
+    2.4,
+    0,
+    9.6
+   ],
+   "spot": [
+    1.7,
+    0,
+    11.0
+   ],
+   "look": [
+    1.7,
+    0,
+    18
+   ],
+   "via": [
+    [
+     3.0,
+     0,
+     9.6
+    ]
+   ],
+   "action": "wave",
+   "acc": null,
+   "focus": [
+    0.0,
+    -0.814,
+    12.0
+   ],
+   "radius": 5.11,
+   "boxes": 145,
+   "lm": {
+    "file": "world/lm/region_35.webp",
+    "scale": 5.09479,
+    "res": 512
+   }
+  },
+  {
+   "id": 36,
+   "file": "world/region_36.glb",
+   "chapter": "Orchard Vale",
+   "title": "Waterwheel Mill",
+   "blurb": "A creaky old mill grinding flour by the stream.",
+   "parent": 33,
+   "door": [
+    5.0,
+    0,
+    15.6
+   ],
+   "spot": [
+    5.0,
+    0,
+    17.5
+   ],
+   "look": [
+    5.0,
+    0,
+    24
+   ],
+   "via": [],
+   "action": "look",
+   "acc": null,
+   "focus": [
+    5.475,
+    -0.385,
+    18.025
+   ],
+   "radius": 5.79,
+   "boxes": 81,
+   "lm": {
+    "file": "world/lm/region_36.webp",
+    "scale": 5.21473,
+    "res": 512
+   }
+  },
+  {
+   "id": 37,
+   "file": "world/region_37.glb",
+   "chapter": "Orchard Vale",
+   "title": "Stargazing Campsite",
+   "blurb": "A tent, a crackling fire and fireflies after dark. Rest up.",
+   "parent": 36,
+   "door": [
+    9.6,
+    0,
+    15.6
+   ],
+   "spot": [
+    10.3,
+    0,
+    18.1
+   ],
+   "look": [
+    10.3,
+    0,
+    24
+   ],
+   "via": [
+    [
+     5.0,
+     0,
+     15.4
+    ],
+    [
+     9.0,
+     0,
+     15.4
+    ]
+   ],
+   "action": "sleep",
+   "acc": "nightcap",
+   "focus": [
+    11.071,
+    -0.126,
+    18.09
+   ],
+   "radius": 5.14,
+   "boxes": 53,
+   "lm": {
+    "file": "world/lm/region_37.webp",
+    "scale": 5.2578,
+    "res": 512
+   }
+  },
+  {
+   "id": 38,
+   "file": "world/region_38.glb",
+   "chapter": "Coral Coast",
+   "title": "Beach Huts",
+   "blurb": "Striped beach huts, surfboards and an ice-cream cart.",
+   "parent": 11,
+   "door": [
+    23.3,
+    -3.0,
+    12.6
+   ],
+   "spot": [
+    22.1,
+    -3.0,
+    15.3
+   ],
+   "look": [
+    22.1,
+    -3.0,
+    22
+   ],
+   "via": [
+    [
+     15.2,
+     -3.0,
+     5.8
+    ],
+    [
+     23.3,
+     -3.0,
+     5.8
+    ]
+   ],
+   "action": "wave",
+   "acc": null,
+   "focus": [
+    22.0,
+    -4.073,
+    15.0
+   ],
+   "radius": 5.05,
+   "boxes": 62,
+   "lm": {
+    "file": "world/lm/region_38.webp",
+    "scale": 5.46752,
+    "res": 512
+   }
+  },
+  {
+   "id": 39,
+   "file": "world/region_39.glb",
+   "chapter": "Coral Coast",
+   "title": "Seaside Carousel",
+   "blurb": "Painted horses going round and round to Claude FM.",
+   "parent": 38,
+   "door": [
+    18.4,
+    -3.0,
+    12.6
+   ],
+   "spot": [
+    17.6,
+    -3.0,
+    13.8
+   ],
+   "look": [
+    17.6,
+    -3.0,
+    20
+   ],
+   "via": [],
+   "action": "dance",
+   "acc": "headphones",
+   "focus": [
+    16.0,
+    -2.607,
+    15.0
+   ],
+   "radius": 6.01,
+   "boxes": 127,
+   "lm": {
+    "file": "world/lm/region_39.webp",
+    "scale": 5.2507,
+    "res": 512
+   }
+  },
+  {
+   "id": 40,
+   "file": "world/region_40.glb",
+   "chapter": "Coral Coast",
+   "title": "Tide Pools",
+   "blurb": "Rock pools full of starfish, crabs and tiny treasures.",
+   "parent": 38,
+   "door": [
+    25.6,
+    -3.0,
+    12.6
+   ],
+   "spot": [
+    26.2,
+    -3.0,
+    14.6
+   ],
+   "look": [
+    26.2,
+    -3.0,
+    20
+   ],
+   "via": [
+    [
+     24.6,
+     -3.0,
+     12.6
+    ]
+   ],
+   "action": "look",
+   "acc": null,
+   "focus": [
+    28.0,
+    -4.463,
+    15.0
+   ],
+   "radius": 5.05,
+   "boxes": 45,
+   "lm": {
+    "file": "world/lm/region_40.webp",
+    "scale": 5.28303,
+    "res": 512
+   }
+  },
+  {
+   "id": 41,
+   "file": "world/region_41.glb",
+   "chapter": "Coral Coast",
+   "title": "The Aquarium",
+   "blurb": "A domed aquarium. Clawd puts on goggles to say hi to the fish.",
+   "parent": 38,
+   "door": [
+    23.3,
+    -3.0,
+    18.6
+   ],
+   "spot": [
+    23.0,
+    -3.0,
+    20.0
+   ],
+   "look": [
+    23.0,
+    -3.0,
+    26
+   ],
+   "via": [],
+   "action": "look",
+   "acc": "goggles",
+   "focus": [
+    22.0,
+    -3.281,
+    21.0
+   ],
+   "radius": 5.88,
+   "boxes": 63,
+   "lm": {
+    "file": "world/lm/region_41.webp",
+    "scale": 5.425,
+    "res": 512
+   }
+  },
+  {
+   "id": 42,
+   "file": "world/region_42.glb",
+   "chapter": "Coral Coast",
+   "title": "Shipwreck Lagoon",
+   "blurb": "An old shipwreck, a sandbar and a chest that glows at night.",
+   "parent": 41,
+   "door": [
+    18.4,
+    -3.0,
+    18.6
+   ],
+   "spot": [
+    17.4,
+    -3.0,
+    19.2
+   ],
+   "look": [
+    17.4,
+    -3.0,
+    26
+   ],
+   "via": [
+    [
+     19.6,
+     -3.0,
+     18.6
+    ]
+   ],
+   "action": "celebrate",
+   "acc": null,
+   "focus": [
+    16.0,
+    -3.69,
+    21.0
+   ],
+   "radius": 5.29,
+   "boxes": 43,
+   "lm": {
+    "file": "world/lm/region_42.webp",
+    "scale": 5.36921,
+    "res": 512
+   }
+  },
+  {
+   "id": 43,
+   "file": "world/region_43.glb",
+   "chapter": "Coral Coast",
+   "title": "Whale Watch Pier",
+   "blurb": "A long pier, binoculars and a friendly whale saying hello.",
+   "parent": 41,
+   "door": [
+    26.4,
+    -3.0,
+    18.6
+   ],
+   "spot": [
+    26.4,
+    -2.78,
+    22.6
+   ],
+   "look": [
+    30,
+    -3.0,
+    21.4
+   ],
+   "via": [
+    [
+     24.6,
+     -3.0,
+     18.6
+    ]
+   ],
+   "action": "wave",
+   "acc": null,
+   "focus": [
+    28.025,
+    -3.983,
+    21.0
+   ],
+   "radius": 5.07,
+   "boxes": 34,
+   "lm": {
+    "file": "world/lm/region_43.webp",
+    "scale": 5.18644,
+    "res": 512
+   }
+  },
+  {
+   "id": 44,
+   "file": "world/region_44.glb",
+   "chapter": "Festival Hill",
+   "title": "Koi Garden",
+   "blurb": "Raked gravel, a moon gate and koi circling a still pond.",
+   "parent": 14,
+   "door": [
+    12.6,
+    0,
+    -16.6
+   ],
+   "spot": [
+    15.4,
+    0.06,
+    -17.8
+   ],
+   "look": [
+    15.4,
+    0,
+    -12
+   ],
+   "via": [
+    [
+     11.8,
+     0,
+     -14.0
+    ],
+    [
+     11.8,
+     0,
+     -16.6
+    ]
+   ],
+   "action": "look",
+   "acc": null,
+   "focus": [
+    15.111,
+    0.123,
+    -19.05
+   ],
+   "radius": 5.78,
+   "boxes": 90,
+   "lm": {
+    "file": "world/lm/region_44.webp",
+    "scale": 5.04219,
+    "res": 512
+   }
+  },
+  {
+   "id": 45,
+   "file": "world/region_45.glb",
+   "chapter": "Festival Hill",
+   "title": "Cherry Blossom Hill",
+   "blurb": "A blossom tree on a little hill. Petals drift while you read.",
+   "parent": 44,
+   "door": [
+    18.6,
+    0,
+    -16.6
+   ],
+   "spot": [
+    20.0,
+    0.03,
+    -17.3
+   ],
+   "look": [
+    20.0,
+    0,
+    -12
+   ],
+   "via": [],
+   "action": "read",
+   "acc": "book",
+   "focus": [
+    21.08,
+    0.276,
+    -19.281
+   ],
+   "radius": 5.67,
+   "boxes": 67,
+   "lm": {
+    "file": "world/lm/region_45.webp",
+    "scale": 5.29682,
+    "res": 512
+   }
+  },
+  {
+   "id": 46,
+   "file": "world/region_46.glb",
+   "chapter": "Festival Hill",
+   "title": "Ferris Wheel",
+   "blurb": "The big wheel. On a clear day you can see every island.",
+   "parent": 45,
+   "door": [
+    24.6,
+    0,
+    -16.6
+   ],
+   "spot": [
+    25.6,
+    0,
+    -17.6
+   ],
+   "look": [
+    25.6,
+    0,
+    -12
+   ],
+   "via": [],
+   "action": "wave",
+   "acc": null,
+   "focus": [
+    27.4,
+    2.515,
+    -19.0
+   ],
+   "radius": 7.96,
+   "boxes": 168,
+   "lm": {
+    "file": "world/lm/region_46.webp",
+    "scale": 5.08889,
+    "res": 512
+   }
+  },
+  {
+   "id": 47,
+   "file": "world/region_47.glb",
+   "chapter": "Festival Hill",
+   "title": "Claude FM Stage",
+   "blurb": "The open-air stage where Claude FM plays live. Clawd headlines.",
+   "parent": 44,
+   "door": [
+    12.6,
+    0,
+    -25.9
+   ],
+   "spot": [
+    15.2,
+    0.6,
+    -26.2
+   ],
+   "look": [
+    15.2,
+    0,
+    -20
+   ],
+   "via": [],
+   "action": "dance",
+   "acc": "headphones",
+   "focus": [
+    15.025,
+    -0.076,
+    -25.0
+   ],
+   "radius": 5.88,
+   "boxes": 55,
+   "lm": {
+    "file": "world/lm/region_47.webp",
+    "scale": 5.00886,
+    "res": 512
+   }
+  },
+  {
+   "id": 48,
+   "file": "world/region_48.glb",
+   "chapter": "Festival Hill",
+   "title": "Pixel Arcade",
+   "blurb": "Neon, high scores and a claw machine full of tiny Clawds.",
+   "parent": 45,
+   "door": [
+    18.6,
+    0,
+    -22.6
+   ],
+   "spot": [
+    20.35,
+    0,
+    -23.0
+   ],
+   "look": [
+    20.35,
+    0,
+    -18
+   ],
+   "via": [],
+   "action": "celebrate",
+   "acc": null,
+   "focus": [
+    21.08,
+    -0.087,
+    -25.0
+   ],
+   "radius": 5.79,
+   "boxes": 56,
+   "lm": {
+    "file": "world/lm/region_48.webp",
+    "scale": 5.1762,
+    "res": 512
+   }
+  },
+  {
+   "id": 49,
+   "file": "world/region_49.glb",
+   "chapter": "Festival Hill",
+   "title": "Lantern Lake",
+   "blurb": "Paper lanterns drifting over a dark lake. Make a wish.",
+   "parent": 48,
+   "door": [
+    25.5,
+    0,
+    -22.6
+   ],
+   "spot": [
+    25.5,
+    0.16,
+    -25.0
+   ],
+   "look": [
+    25.5,
+    0,
+    -18
+   ],
+   "via": [],
+   "action": "look",
+   "acc": null,
+   "focus": [
+    26.924,
+    -0.306,
+    -25.126
+   ],
+   "radius": 5.77,
+   "boxes": 46,
+   "lm": {
+    "file": "world/lm/region_49.webp",
+    "scale": 5.1426,
+    "res": 512
+   }
+  },
+  {
+   "id": 50,
+   "file": "world/region_50.glb",
+   "chapter": "Festival Hill",
+   "title": "The Great Clawd",
+   "blurb": "A monument to every focus block you finished. Fireworks!",
+   "parent": 48,
+   "door": [
+    18.6,
+    0,
+    -28.6
+   ],
+   "spot": [
+    21.0,
+    0.06,
+    -29.9
+   ],
+   "look": [
+    21.0,
+    0,
+    -24
+   ],
+   "via": [],
+   "action": "celebrate",
+   "acc": "partyhat",
+   "focus": [
+    21.0,
+    4.563,
+    -31.5
+   ],
+   "radius": 11.96,
+   "boxes": 188,
+   "lm": {
+    "file": "world/lm/region_50.webp",
+    "scale": 5.13851,
+    "res": 1024
+   }
   }
  ],
  "center": [
-  1.43,
-  4.31,
-  -1.54
+  1.44,
+  3.77,
+  -5.25
  ],
- "extent": 26.57
+ "extent": 26.59
 }

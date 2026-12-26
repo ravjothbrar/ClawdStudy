@@ -35,7 +35,11 @@ def bounds(b):
 def main():
     out = Path(sys.argv[1])
     manifest = Path(sys.argv[2])
-    only = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] != "-" else None
+    # only: "-" (all), "6" (one region) or "31-50" (a range)
+    only = None
+    if len(sys.argv) > 3 and sys.argv[3] != "-":
+        a, _, b = sys.argv[3].partition("-")
+        only = set(range(int(a), int(b or a) + 1))
     lm_dir = Path(sys.argv[4]) if len(sys.argv) > 4 else None  # bake lightmaps when given
     out.mkdir(parents=True, exist_ok=True)
     old = {}
@@ -47,7 +51,7 @@ def main():
         meta = r["fn"](b)
         lo, hi = bounds(b)
         lm = old.get(i, {}).get("lm")
-        if only is None or only == i:
+        if only is None or i in only:
             reset_scene()
             root = b.build()
             static = next((o for o in root.children if o.get("part") == "static"), None)
