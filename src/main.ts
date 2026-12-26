@@ -40,6 +40,11 @@ app.innerHTML = `
     <button role="tab" data-mode="short">short break</button>
     <button role="tab" data-mode="long">long break</button>
   </div>
+  <div class="presets" role="group" aria-label="Focus and break length">
+    <button data-focus="25" data-short="5">25<span>/5</span></button>
+    <button data-focus="50" data-short="10">50<span>/10</span></button>
+    <button data-focus="55" data-short="5">55<span>/5</span></button>
+  </div>
   <div class="eyebrow"><span id="mode-label">Focus</span><span id="cycle"></span></div>
   <div class="time" id="time" aria-live="off">25:00</div>
   <div class="bar"><div id="bar-fill"></div></div>
@@ -181,6 +186,11 @@ function renderTimer(remaining: number, total: number) {
   document.body.dataset.mode = mode;
   document.body.classList.toggle('running', timer.running);
   const s = store.state;
+  document.querySelectorAll<HTMLButtonElement>('.presets button').forEach((b) => {
+    b.setAttribute('aria-pressed', String(Number(b.dataset.focus) === s.settings.focusMin && Number(b.dataset.short) === s.settings.shortMin));
+    b.disabled = timer.running;
+    b.title = timer.running ? 'Pause or finish this block to change' : `${b.dataset.focus} min focus, ${b.dataset.short} min break`;
+  });
   const inCycle = s.timer.cycle % s.settings.longEvery;
   $('cycle').innerHTML = Array.from(
     { length: s.settings.longEvery },
@@ -357,6 +367,20 @@ document.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) =>
     if (mode === timer.mode) return;
     if (timer.mode === 'focus' && timer.running && !confirm('Leave this focus block? Nothing will be built.')) return;
     timer.setMode(mode);
+  }),
+);
+document.querySelectorAll<HTMLButtonElement>('.presets button').forEach((b) =>
+  b.addEventListener('click', () => {
+    if (timer.running) return;
+    blip();
+    const fresh = timer.remaining >= timer.total;
+    store.update((s) => {
+      s.settings.focusMin = Number(b.dataset.focus);
+      s.settings.shortMin = Number(b.dataset.short);
+    });
+    const total = durationOf(timer.mode);
+    store.update((s) => (s.timer.remaining = fresh ? total : Math.min(s.timer.remaining, total)));
+    renderTimer(timer.remaining, total);
   }),
 );
 $('btn-clawd').addEventListener('click', () => world?.focusClawd());
